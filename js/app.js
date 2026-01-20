@@ -74,7 +74,8 @@ const state = {
     weatherData: null,
     marineData: null,
     tideChart: null,
-    selectedDay: 0
+    selectedDay: 0,
+    favorites: []
 };
 
 // ===============================================
@@ -834,6 +835,7 @@ async function loadAllData() {
         // UI全体を更新（今日の日付で初期表示）
         updateDashboardForDate(0);
         updateWeeklyForecast(weatherData.daily, marineData?.daily);
+        updateFavoritesUI();
 
     } catch (error) {
         console.error('データ取得エラー:', error);
@@ -955,10 +957,148 @@ function setupAuth() {
     });
 }
 
+/**
+ * 地点検索の実行
+ */
+async function searchLocation(query) {
+    if (!query) return;
+
+    showLoading(true);
+    try {
+        const response = await fetch(`${CONFIG.geocodingApi}?name=${encodeURIComponent(query)}&count=1&language=ja&format=json`);
+        const data = await response.json();
+
+        if (data.results && data.results.length > 0) {
+            const result = data.results[0];
+            state.location = {
+                lat: result.latitude,
+                lon: result.longitude,
+                name: result.name + (result.admin1 ? `, ${result.admin1}` : '')
+            };
+            await loadAllData();
+        } else {
+            showError('地点が見つかりませんでした。別の言葉で試してください。');
+        }
+    } catch (error) {
+        console.error('検索エラー:', error);
+        showError('検索中にエラーが発生しました。');
+    } finally {
+        showLoading(false);
+    }
+}
+
+/**
+ * お気に入り機能の管理
+ */
+function setupFavorites() {
+    // 保存データの読み込み
+    const saved = localStorage.getItem('fished_favorites');
+    if (saved) {
+        state.favorites = JSON.parse(saved);
+    }
+    updateFavoritesUI();
+
+    // お気に入りトグル
+    document.getElementById('fave-toggle-btn').addEventListener('click', toggleFavorite);
+
+    // お気に入り一覧表示
+    const listBtn = document.getElementById('fave-list-btn');
+    const dropdown = document.getElementById('favorites-dropdown');
+
+    listBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+        dropdown.classList.add('hidden');
+    });
+
+    dropdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+}
+
+function updateFavoritesUI() {
+    const listElement = document.getElementById('favorites-list');
+    const toggleBtn = document.getElementById('fave-toggle-btn');
+
+    // 現在の地点がお気に入りかチェック
+    const isFave = state.favorites.some(f =>
+        f.lat.toFixed(4) === state.location.lat.toFixed(4) &&
+        f.lon.toFixed(4) === state.location.lon.toFixed(4)
+    );
+
+    if (isFave) {
+        toggleBtn.classList.add('active');
+    } else {
+        toggleBtn.classList.remove('active');
+    }
+
+    // リストの描画
+    listElement.innerHTML = '';
+    if (state.favorites.length === 0) {
+        listElement.innerHTML = '<li class="dropdown-empty">お気に入りはまだありません</li>';
+        return;
+    }
+
+    state.favorites.forEach((fave, index) => {
+        const li = document.createElement('li');
+        li.className = 'favorite-item';
+        li.innerHTML = `
+            <span class="fave-name">${fave.name}</span>
+            <button class="remove-fave-btn" data-index="${index}" title="削除">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        `;
+
+        li.addEventListener('click', async () => {
+            state.location = { ...fave };
+            document.getElementById('favorites-dropdown').classList.add('hidden');
+            await loadAllData();
+        });
+
+        li.querySelector('.remove-fave-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.favorites.splice(index, 1);
+            saveFavorites();
+            updateFavoritesUI();
+        });
+
+        listElement.appendChild(li);
+    });
+}
+
+function toggleFavorite() {
+    const index = state.favorites.findIndex(f =>
+        f.lat.toFixed(4) === state.location.lat.toFixed(4) &&
+        f.lon.toFixed(4) === state.location.lon.toFixed(4)
+    );
+
+    if (index >= 0) {
+        state.favorites.splice(index, 1);
+    } else {
+        if (state.favorites.length >= 10) {
+            showError('お気に入りは最大10件までです。');
+            return;
+        }
+        state.favorites.push({ ...state.location });
+    }
+
+    saveFavorites();
+    updateFavoritesUI();
+}
+
+function saveFavorites() {
+    localStorage.setItem('fished_favorites', JSON.stringify(state.favorites));
+}
+
 // 初期化（認証後に実行）
 async function init() {
     // 潮汐チャート初期化
     state.tideChart = new TideChart('tide-chart');
+
+    setupFavorites();
 
     await getCurrentLocation();
     await loadAllData();
@@ -968,6 +1108,15 @@ async function init() {
     document.getElementById('geolocate-btn').addEventListener('click', async () => {
         await getCurrentLocation();
         await loadAllData();
+    });
+
+    // 検索イベント
+    const searchInput = document.getElementById('location-search-input');
+    const searchBtn = document.getElementById('location-search-btn');
+
+    searchBtn.addEventListener('click', () => searchLocation(searchInput.value));
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') searchLocation(searchInput.value);
     });
 
     // エラーメッセージを閉じるボタン

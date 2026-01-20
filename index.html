@@ -43,6 +43,20 @@
                     <span class="logo-icon">🎣</span>
                     <span>FishingTide</span>
                 </h1>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <input type="text" id="location-search-input" placeholder="住所、地名、釣り場を入力...">
+                        <button id="location-search-btn" class="btn-icon" title="検索">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="location-selector">
                     <button id="geolocate-btn" class="btn-icon" title="現在地を取得">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -55,7 +69,35 @@
                             <line x1="20" y1="12" x2="22" y2="12"></line>
                         </svg>
                     </button>
-                    <span id="location-name" class="location-name">位置を取得中...</span>
+                    <div class="location-info">
+                        <span id="location-name" class="location-name">位置を取得中...</span>
+                        <button id="fave-toggle-btn" class="btn-icon fave-btn" title="お気に入りに追加/削除">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="star-icon">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                </polygon>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="favorites-container">
+                        <button id="fave-list-btn" class="btn-icon" title="お気に入り一覧">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                        <div id="favorites-dropdown" class="favorites-dropdown hidden glass-card">
+                            <p class="dropdown-title">お気に入り地点 (最大10件)</p>
+                            <ul id="favorites-list" class="favorites-list">
+                                <!-- JSで生成 -->
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>

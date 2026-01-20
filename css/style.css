@@ -300,6 +300,151 @@ body::before {
     transform: scale(1.1);
 }
 
+/* 検索バー */
+.header-actions {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 16px;
+}
+
+.search-wrapper {
+    display: flex;
+    gap: 8px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 4px 4px 4px 12px;
+}
+
+.search-wrapper input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.search-wrapper input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* 地点情報とお気に入り */
+.location-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    border-right: 1px solid var(--glass-border);
+}
+
+.fave-btn {
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    padding: 0;
+    width: 24px;
+    height: 24px;
+}
+
+.fave-btn:hover {
+    background: none;
+    color: var(--accent-primary);
+    transform: scale(1.2);
+}
+
+.fave-btn.active .star-icon {
+    fill: #FFD700;
+    stroke: #FFD700;
+}
+
+/* お気に入りコンテナ */
+.favorites-container {
+    position: relative;
+}
+
+.favorites-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 280px;
+    padding: 16px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--glass-border);
+}
+
+.favorites-dropdown.hidden {
+    display: none;
+}
+
+.dropdown-title {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.favorites-list {
+    list-style: none;
+    padding: 0;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.favorite-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.favorite-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.favorite-item .fave-name {
+    flex: 1;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.remove-fave-btn {
+    padding: 4px;
+    color: var(--text-secondary);
+    opacity: 0.5;
+    transition: opacity var(--transition-fast);
+}
+
+.remove-fave-btn:hover {
+    color: var(--accent-danger);
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header-actions {
+        margin: 0;
+        max-width: none;
+        order: 3;
+    }
+
+    .location-selector {
+        order: 2;
+        justify-content: space-between;
+    }
+}
+
 .location-name {
     font-size: 0.95rem;
     color: var(--text-secondary);
