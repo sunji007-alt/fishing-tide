@@ -1,8 +1,3 @@
-/**
- * FishingTide - メインアプリケーション
- * Open-Meteo APIを使用して天気・潮汐データを取得し表示
- */
-
 // ===============================================
 // 設定
 // ===============================================
@@ -56,7 +51,171 @@ const CONFIG = {
         '南', '南南西', '南西', '西南西', '西', '西北西', '北西', '北北西'],
 
     // 潮の種類
-    tideTypes: ['大潮', '中潮', '小潮', '長潮', '若潮', '中潮', '大潮']
+    tideTypes: ['大潮', '中潮', '小潮', '長潮', '若潮', '中潮', '大潮'],
+
+    // 主要な釣り場候補
+    fishingSpots: {
+        "北海道": [
+            { name: "函館港", lat: 41.7844, lon: 140.7128 },
+            { name: "小樽港", lat: 43.1903, lon: 141.0119 },
+            { name: "苫小牧港", lat: 42.6347, lon: 141.6258 }
+        ],
+        "青森県": [
+            { name: "青森港", lat: 40.8244, lon: 140.7400 },
+            { name: "八戸港", lat: 40.5272, lon: 141.5258 }
+        ],
+        "岩手県": [
+            { name: "宮古港", lat: 39.6414, lon: 141.9572 },
+            { name: "釜石港", lat: 39.2733, lon: 141.8833 }
+        ],
+        "宮城県": [
+            { name: "仙台港", lat: 38.2725, lon: 141.0228 },
+            { name: "石巻港", lat: 38.4167, lon: 141.2833 },
+            { name: "気仙沼港", lat: 38.8925, lon: 141.5758 }
+        ],
+        "秋田県": [
+            { name: "秋田港", lat: 39.7533, lon: 140.0631 },
+            { name: "能代港", lat: 40.2167, lon: 140.0167 }
+        ],
+        "山形県": [
+            { name: "酒田港", lat: 38.9333, lon: 139.8167 },
+            { name: "加茂港", lat: 38.7833, lon: 139.7167 }
+        ],
+        "福島県": [
+            { name: "小名浜港", lat: 36.9367, lon: 140.9100 },
+            { name: "相馬港", lat: 37.8333, lon: 140.9667 }
+        ],
+        "茨城県": [
+            { name: "大洗港", lat: 36.3125, lon: 140.5750 },
+            { name: "鹿島港", lat: 35.9189, lon: 140.7003 },
+            { name: "日立港", lat: 36.4950, lon: 140.6278 },
+            { name: "波崎港", lat: 35.7797, lon: 140.8350 }
+        ],
+        "東京都": [
+            { name: "若洲海浜公園", lat: 35.6175, lon: 139.8406 },
+            { name: "城南島海浜公園", lat: 35.5786, lon: 139.7828 },
+            { name: "豊洲ぐるり公園", lat: 35.6441, lon: 139.7786 },
+            { name: "お台場海浜公園", lat: 35.6300, lon: 139.7760 }
+        ],
+        "神奈川県": [
+            { name: "城ヶ島岸壁", lat: 35.1328, lon: 139.6178 },
+            { name: "江の島 湘南港", lat: 35.2997, lon: 139.4811 },
+            { name: "本牧海づり施設", lat: 35.4217, lon: 139.6894 },
+            { name: "うみかぜ公園", lat: 35.2758, lon: 139.6842 },
+            { name: "磯子海づり施設", lat: 35.3941, lon: 139.6461 }
+        ],
+        "千葉県": [
+            { name: "検見川浜", lat: 35.6267, lon: 140.0538 },
+            { name: "市原市海づり施設", lat: 35.5348, lon: 140.0667 },
+            { name: "富津岬", lat: 35.3133, lon: 139.8153 },
+            { name: "館山港", lat: 34.9928, lon: 139.8642 }
+        ],
+        "新潟県": [
+            { name: "新潟西港", lat: 37.9500, lon: 139.0667 },
+            { name: "直江津港", lat: 37.1833, lon: 138.2500 }
+        ],
+        "富山県": [
+            { name: "富山港", lat: 36.7667, lon: 137.2167 },
+            { name: "伏木港", lat: 36.8000, lon: 137.0667 }
+        ],
+        "石川県": [
+            { name: "金沢港", lat: 36.6000, lon: 136.6000 },
+            { name: "能登小木港", lat: 37.3167, lon: 137.2333 }
+        ],
+        "福井県": [
+            { name: "敦賀港", lat: 35.6667, lon: 136.0667 },
+            { name: "三国港", lat: 36.2167, lon: 136.1333 }
+        ],
+        "静岡県": [
+            { name: "清水港", lat: 35.0117, lon: 138.5133 },
+            { name: "焼津港", lat: 34.8631, lon: 138.3323 },
+            { name: "沼津港", lat: 35.0800, lon: 138.8570 }
+        ],
+        "愛知県": [
+            { name: "名古屋港 潮見", lat: 35.0500, lon: 136.8833 },
+            { name: "碧南つり広場", lat: 34.8433, lon: 136.9533 }
+        ],
+        "三重県": [
+            { name: "四日市港", lat: 34.9500, lon: 136.6500 },
+            { name: "尾鷲港", lat: 34.0667, lon: 136.2000 }
+        ],
+        "京都府": [
+            { name: "舞鶴港", lat: 35.4833, lon: 135.3833 }
+        ],
+        "大阪府": [
+            { name: "大阪海釣り公園", lat: 34.6333, lon: 135.4167 },
+            { name: "南港海釣り公園", lat: 34.6167, lon: 135.3833 }
+        ],
+        "兵庫県": [
+            { name: "尼崎市立魚つり公園", lat: 34.6947, lon: 135.3800 },
+            { name: "平磯海づり公園", lat: 34.6367, lon: 135.0783 },
+            { name: "鳴尾浜臨海公園", lat: 34.7000, lon: 135.3667 }
+        ],
+        "和歌山県": [
+            { name: "和歌山港", lat: 34.2167, lon: 135.1333 },
+            { name: "勝浦港", lat: 33.6167, lon: 135.9500 }
+        ],
+        "鳥取県": [
+            { name: "境港", lat: 35.5500, lon: 133.2333 }
+        ],
+        "島根県": [
+            { name: "浜田港", lat: 34.9000, lon: 132.0667 }
+        ],
+        "岡山県": [
+            { name: "宇野港", lat: 34.4833, lon: 133.9500 }
+        ],
+        "広島県": [
+            { name: "広島港", lat: 34.3500, lon: 132.4667 },
+            { name: "呉港", lat: 34.2333, lon: 132.5500 }
+        ],
+        "山口県": [
+            { name: "下関港", lat: 33.9500, lon: 130.9333 },
+            { name: "徳山港", lat: 34.0333, lon: 131.8000 }
+        ],
+        "徳島県": [
+            { name: "徳島小松島港", lat: 34.0333, lon: 134.6000 }
+        ],
+        "香川県": [
+            { name: "高松港", lat: 34.3500, lon: 134.0500 }
+        ],
+        "愛媛県": [
+            { name: "松山港", lat: 33.8500, lon: 132.7000 },
+            { name: "宇和島港", lat: 33.2167, lon: 132.5500 }
+        ],
+        "高知県": [
+            { name: "高知港", lat: 33.5333, lon: 133.5667 }
+        ],
+        "福岡県": [
+            { name: "博多港", lat: 33.6167, lon: 130.4000 },
+            { name: "北九州 脇田海釣り公園", lat: 33.9167, lon: 130.7000 }
+        ],
+        "佐賀県": [
+            { name: "唐津港", lat: 33.4667, lon: 129.9667 }
+        ],
+        "長崎県": [
+            { name: "長崎港", lat: 32.7333, lon: 129.8667 },
+            { name: "佐世保港", lat: 33.1667, lon: 129.7167 }
+        ],
+        "熊本県": [
+            { name: "熊本港", lat: 32.7667, lon: 130.6000 }
+        ],
+        "大分県": [
+            { name: "大分港", lat: 33.2667, lon: 131.6500 },
+            { name: "別府港", lat: 33.3000, lon: 131.5000 }
+        ],
+        "宮崎県": [
+            { name: "宮崎港", lat: 31.9167, lon: 131.4667 },
+            { name: "油津港", lat: 31.5833, lon: 131.4000 }
+        ],
+        "鹿児島県": [
+            { name: "鹿児島港", lat: 31.5833, lon: 130.5667 },
+            { name: "枕崎港", lat: 31.2667, lon: 130.3000 }
+        ],
+        "沖縄県": [
+            { name: "那覇港", lat: 26.2167, lon: 127.6667 },
+            { name: "宜野湾漁港", lat: 26.2797, lon: 127.7333 }
+        ]
+    }
 };
 
 // 簡易パスワード（デプロイ用）
@@ -136,64 +295,71 @@ function getTideType(date) {
 }
 
 /**
- * 潮汐データをシミュレート（月齢ベースの潮汐曲線を生成）
+ * 潮汐の極大・極小値（満潮・干潮）を計算
+ * 放物線近似を行い、分単位の時刻と高さを算出
  */
-function generateTideData(dayOffset = 0) {
-    const data = [];
-    const date = new Date();
-    date.setDate(date.getDate() + dayOffset);
-    const moonPhase = getMoonPhase(date);
+function calculateTideExtremes(tideHeights, dateOffset = 0) {
+    const extremes = [];
+    const todayStart = dateOffset * 24;
+    const todayEnd = todayStart + 23;
 
-    for (let hour = 0; hour < 24; hour++) {
-        // 半日周期の潮汐をシミュレート（月齢に基づく）
-        const t1 = (hour / 12.42) * 2 * Math.PI + moonPhase;
-        const t2 = (hour / 24) * 2 * Math.PI;
-        const height = 150 + 80 * Math.sin(t1) + 20 * Math.sin(t2);
-        data.push({ hour, height });
-    }
+    // 前後のデータが必要なため、範囲を少し広げて探索
+    // APIは過去データも含んでいる前提だが、forecast_days内でのインデックス
+    const startIdx = Math.max(1, todayStart - 1); // 前の1時間が必要
+    const endIdx = Math.min(tideHeights.length - 2, todayEnd + 1); // 後の1時間が必要
 
-    return data;
-}
+    for (let i = startIdx; i <= endIdx; i++) {
+        const h0 = tideHeights[i - 1]; // 前
+        const h1 = tideHeights[i];     // 今
+        const h2 = tideHeights[i + 1]; // 次
 
-/**
- * 月相を取得（ラジアン）
- */
-function getMoonPhase(date) {
-    const year = date.getFullYear();
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
+        // 極大（満潮）または極小（干潮）の判定
+        if ((h1 > h0 && h1 > h2) || (h1 < h0 && h1 < h2)) {
+            const type = h1 > h0 ? 'HIGH' : 'LOW';
 
-    // 2000年1月6日の新月を基準
-    const referenceDate = new Date(2000, 0, 6, 18, 14);
-    const diff = date - referenceDate;
-    const days = diff / (1000 * 60 * 60 * 24);
-    const lunarCycle = 29.530588853;
-    const phase = (days % lunarCycle) / lunarCycle * 2 * Math.PI;
+            // 放物線近似: y = ax^2 + bx + c
+            // x=-1(h0), x=0(h1), x=1(h2) とする
+            const a = (h0 - 2 * h1 + h2) / 2;
+            const b = (h2 - h0) / 2;
+            // c = h1
 
-    return phase;
-}
+            // 頂点のx座標（-0.5 ～ 0.5 の範囲になるはず）
+            // x = -b / 2a
+            let peakX = 0;
+            if (a !== 0) {
+                peakX = -b / (2 * a);
+            }
 
-/**
- * 満潮・干潮の時刻を抽出
- */
-function extractTideTimes(tideData) {
-    const highTides = [];
-    const lowTides = [];
+            // 時刻の補正（時間 + peakX）
+            const peakHour = (i % 24) + peakX;
 
-    for (let i = 1; i < tideData.length - 1; i++) {
-        const prev = tideData[i - 1].height;
-        const curr = tideData[i].height;
-        const next = tideData[i + 1].height;
+            // 日付をまたぐ場合の処理（今回は簡易的に当日分のみフィルタリングする設計）
+            if (i >= todayStart && i <= todayEnd) {
+                // 分に変換
+                const totalMinutes = peakHour * 60;
+                let hour = Math.floor(totalMinutes / 60);
+                let minute = Math.floor(totalMinutes % 60);
 
-        if (curr > prev && curr > next) {
-            highTides.push({ hour: tideData[i].hour, height: curr });
-        } else if (curr < prev && curr < next) {
-            lowTides.push({ hour: tideData[i].hour, height: curr });
+                // 調整
+                if (minute < 0) { minute += 60; hour--; }
+                if (minute >= 60) { minute -= 60; hour++; }
+
+                // 高さの補正（頂点のy座標）
+                const peakHeight = (a * peakX * peakX) + (b * peakX) + h1;
+
+                extremes.push({
+                    type: type,
+                    time: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
+                    hour: hour + (minute / 60), // 数値計算用
+                    height: peakHeight
+                });
+            }
         }
     }
 
-    return { highTides, lowTides };
+    return extremes;
 }
+
 
 /**
  * 釣りスコアを計算（0-100）
@@ -232,9 +398,6 @@ function calculateFishingScore(weather, marine, tideType) {
         score -= 25;
         reasons.push('強風');
     }
-
-    // 気圧変化の影響（安定が良い）
-    // TODO: 気圧データがあれば考慮
 
     // 潮の影響
     if (tideType === '大潮') {
@@ -296,20 +459,25 @@ function getScoreStars(score) {
 /**
  * ベストタイムを計算
  */
-function getBestFishingTime(tideData, tideType) {
+function getBestFishingTime(tideExtremes) {
+    if (!tideExtremes) return [];
+
     // 満潮・干潮の前後が良い時間
-    const { highTides, lowTides } = extractTideTimes(tideData);
     const bestTimes = [];
+    const highTides = tideExtremes.filter(e => e.type === 'HIGH');
+    const lowTides = tideExtremes.filter(e => e.type === 'LOW');
 
     highTides.forEach(t => {
-        const start = Math.max(0, t.hour - 2);
-        const end = Math.min(23, t.hour + 1);
+        const h = Math.floor(t.hour);
+        const start = Math.max(0, h - 2);
+        const end = Math.min(23, h + 1);
         bestTimes.push(`${start}時〜${end}時（満潮前後）`);
     });
 
     lowTides.forEach(t => {
-        const start = Math.max(0, t.hour - 1);
-        const end = Math.min(23, t.hour + 2);
+        const h = Math.floor(t.hour);
+        const start = Math.max(0, h - 1);
+        const end = Math.min(23, h + 2);
         bestTimes.push(`${start}時〜${end}時（干潮前後）`);
     });
 
@@ -366,7 +534,7 @@ async function fetchMarineData(lat, lon) {
     const params = new URLSearchParams({
         latitude: lat,
         longitude: lon,
-        hourly: 'wave_height,wave_period,swell_wave_height,sea_surface_temperature',
+        hourly: 'wave_height,wave_period,swell_wave_height,sea_surface_temperature,sea_level_height_msl',
         daily: 'wave_height_max,wave_period_max',
         timezone: 'Asia/Tokyo',
         forecast_days: 16
@@ -420,10 +588,23 @@ function updateDashboardForDate(dayOffset = 0) {
     updateLocationName(location.name);
     document.getElementById('current-date').textContent = formatDate(targetDate);
 
-    // 潮汐情報（月齢ベースなので常に計算可能）
-    const tideData = generateTideData(dayOffset);
+    // 潮汐情報（APIデータがある場合）
+    let tideData = [];
+    let tideExtremes = [];
+    if (marineData && marineData.hourly && marineData.hourly.sea_level_height_msl) {
+        // 当日の24時間分のデータを抽出
+        const startIdx = dayOffset * 24;
+        tideData = marineData.hourly.sea_level_height_msl.slice(startIdx, startIdx + 24).map((h, i) => ({
+            hour: i,
+            height: h
+        }));
+
+        // 分単位の極値を計算
+        tideExtremes = calculateTideExtremes(marineData.hourly.sea_level_height_msl, dayOffset);
+    }
+
     const tideType = getTideType(targetDate);
-    updateTideInfo(tideData, tideType);
+    updateTideInfo(tideData, tideExtremes, tideType);
 
     // 天気・海況・スコア（データがある期間のみ）
     const forecastDays = weatherData.daily.time.length;
@@ -482,7 +663,8 @@ function updateDashboardForDate(dayOffset = 0) {
             },
             marine,
             tideType,
-            tideData
+            tideData,
+            tideExtremes
         );
     } else {
         // 17日目以降（潮汐のみ）
@@ -536,22 +718,19 @@ function updateCurrentWeather(current) {
 /**
  * 潮汐情報を更新
  */
-function updateTideInfo(tideData, tideType) {
+function updateTideInfo(tideData, tideExtremes, tideType) {
     document.getElementById('tide-type').textContent = tideType;
 
-    const { highTides, lowTides } = extractTideTimes(tideData);
+    const highTides = tideExtremes.filter(e => e.type === 'HIGH');
+    const lowTides = tideExtremes.filter(e => e.type === 'LOW');
 
     // 満潮
-    document.getElementById('high-tide-1').textContent = highTides[0] ?
-        `${String(highTides[0].hour).padStart(2, '0')}:00` : '--:--';
-    document.getElementById('high-tide-2').textContent = highTides[1] ?
-        `${String(highTides[1].hour).padStart(2, '0')}:00` : '--:--';
+    document.getElementById('high-tide-1').textContent = highTides[0] ? highTides[0].time : '--:--';
+    document.getElementById('high-tide-2').textContent = highTides[1] ? highTides[1].time : '--:--';
 
     // 干潮
-    document.getElementById('low-tide-1').textContent = lowTides[0] ?
-        `${String(lowTides[0].hour).padStart(2, '0')}:00` : '--:--';
-    document.getElementById('low-tide-2').textContent = lowTides[1] ?
-        `${String(lowTides[1].hour).padStart(2, '0')}:00` : '--:--';
+    document.getElementById('low-tide-1').textContent = lowTides[0] ? lowTides[0].time : '--:--';
+    document.getElementById('low-tide-2').textContent = lowTides[1] ? lowTides[1].time : '--:--';
 
     // チャート描画
     if (state.tideChart) {
@@ -581,7 +760,7 @@ function updateMarineInfo(marineHourly, hourIndex) {
 /**
  * 釣りスコアを更新
  */
-function updateFishingScore(weather, marine, tideType, tideData) {
+function updateFishingScore(weather, marine, tideType, tideData, tideExtremes) {
     const { score, reasons } = calculateFishingScore(weather, marine, tideType);
 
     document.getElementById('score-value').textContent = score;
@@ -589,7 +768,7 @@ function updateFishingScore(weather, marine, tideType, tideData) {
     document.getElementById('score-message').textContent = getScoreMessage(score);
 
     // ベストタイム
-    const bestTimes = getBestFishingTime(tideData, tideType);
+    const bestTimes = getBestFishingTime(tideExtremes);
     const bestTimeEl = document.getElementById('best-time');
     if (bestTimes.length > 0) {
         bestTimeEl.innerHTML = `🕐 おすすめ時間帯: ${bestTimes[0]}`;
@@ -846,43 +1025,8 @@ async function loadAllData() {
 }
 
 /**
- * 現在地を取得
+ * 現在地取得機能は削除されました
  */
-function getCurrentLocation() {
-    if (!navigator.geolocation) {
-        showError('お使いのブラウザは位置情報に対応していません');
-        return;
-    }
-
-    showLoading(true);
-
-    return new Promise((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(
-            async (position) => {
-                const { latitude, longitude } = position.coords;
-                const name = await reverseGeocode(latitude, longitude);
-
-                state.location = {
-                    lat: latitude,
-                    lon: longitude,
-                    name: name
-                };
-                resolve();
-            },
-            (error) => {
-                console.error('位置情報エラー:', error);
-                showError('位置情報を取得できませんでした。デフォルトの位置を使用します。');
-                // デフォルト位置を使用するため、エラーでも解決
-                resolve();
-            },
-            {
-                enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 300000
-            }
-        );
-    });
-}
 
 /**
  * ローディング表示
@@ -1093,22 +1237,60 @@ function saveFavorites() {
     localStorage.setItem('fished_favorites', JSON.stringify(state.favorites));
 }
 
+/**
+ * 都道府県・釣り場セレクトのセットアップ
+ */
+function setupQuickSelectors() {
+    const prefSelect = document.getElementById('prefecture-select');
+    const spotSelect = document.getElementById('spot-select');
+
+    prefSelect.addEventListener('change', () => {
+        const pref = prefSelect.value;
+        spotSelect.innerHTML = '<option value="">釣り場を選択</option>';
+
+        if (pref && CONFIG.fishingSpots[pref]) {
+            CONFIG.fishingSpots[pref].forEach((spot, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.textContent = spot.name;
+                spotSelect.appendChild(opt);
+            });
+            spotSelect.disabled = false;
+        } else {
+            spotSelect.disabled = true;
+        }
+    });
+
+    spotSelect.addEventListener('change', async () => {
+        const pref = prefSelect.value;
+        const spotIdx = spotSelect.value;
+
+        if (pref && spotIdx !== "") {
+            const spot = CONFIG.fishingSpots[pref][spotIdx];
+            state.location = {
+                lat: spot.lat,
+                lon: spot.lon,
+                name: spot.name
+            };
+            await loadAllData();
+        }
+    });
+}
+
 // 初期化（認証後に実行）
 async function init() {
     // 潮汐チャート初期化
     state.tideChart = new TideChart('tide-chart');
 
     setupFavorites();
+    setupQuickSelectors();
 
-    await getCurrentLocation();
+    // 現在地取得は削除されました
     await loadAllData();
     updateYearlyTideCalendar();
 
     // イベントリスナー
-    document.getElementById('geolocate-btn').addEventListener('click', async () => {
-        await getCurrentLocation();
-        await loadAllData();
-    });
+    // 現在地取得ボタンは削除されました
 
     // 検索イベント
     const searchInput = document.getElementById('location-search-input');

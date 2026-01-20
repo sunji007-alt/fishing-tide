@@ -300,11 +300,47 @@ body::before {
     transform: scale(1.1);
 }
 
-/* 検索バー */
+/* 検索アクションエリア */
 .header-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     flex: 1;
-    max-width: 400px;
+    max-width: 600px;
     margin: 0 16px;
+}
+
+.quick-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.glass-select {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    outline: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.glass-select:focus {
+    border-color: var(--accent-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.glass-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.glass-select option {
+    background: #0a1628;
+    color: white;
 }
 
 .search-wrapper {
@@ -1076,10 +1112,11 @@ body::before {
 
     .weekly-forecast {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-        flex-direction: row;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
         max-height: none;
         overflow-y: visible;
+        padding-right: 0;
     }
 
     .info-grid {
