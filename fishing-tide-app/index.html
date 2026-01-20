@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="釣りに最適な日を予測する潮見表・天気予報ツール。潮汐、天気、風速を総合評価して釣りコンディションをお知らせします。">
+    <title>FishingTide - 潮見表・天気予報ツール</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- パスワード認証オーバーレイ -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <span class="auth-icon">🔐</span>
+                <h2>FishingTide 認証</h2>
+                <p>このアプリは保護されています。パスワードを入力してください。</p>
+            </div>
+            <div class="auth-form">
+                <input type="password" id="auth-password" placeholder="パスワードを入力..." required>
+                <div id="auth-error" class="auth-error hidden">パスワードが正しくありません</div>
+                <button id="auth-submit" class="auth-submit-btn">
+                    <span>アクセスを許可</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="app-container">
+        <!-- ヘッダー -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">🎣</span>
+                    <span>FishingTide</span>
+                </h1>
+                <div class="location-selector">
+                    <button id="geolocate-btn" class="btn-icon" title="現在地を取得">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line x1="12" y1="2" x2="12" y2="4"></line>
+                            <line x1="12" y1="20" x2="12" y2="22"></line>
+                            <line x1="2" y1="12" x2="4" y2="12"></line>
+                            <line x1="20" y1="12" x2="22" y2="12"></line>
+                        </svg>
+                    </button>
+                    <span id="location-name" class="location-name">位置を取得中...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- メインコンテンツ -->
+        <main class="main-content">
+            <div class="layout-wrapper">
+                <!-- 左カラム: ダッシュボード（固定表示） -->
+                <div class="dashboard-column">
+                    <!-- 今日の釣りスコア -->
+                    <section class="fishing-score-card glass-card">
+                        <div class="score-header">
+                            <h2>釣りコンディション</h2>
+                            <span id="current-date" class="current-date"></span>
+                        </div>
+                        <div class="score-content">
+                            <div class="score-circle">
+                                <div id="score-value" class="score-value">--</div>
+                                <div class="score-label">スコア</div>
+                            </div>
+                            <div class="score-details">
+                                <div id="score-stars" class="score-stars"></div>
+                                <p id="score-message" class="score-message">データを読み込み中...</p>
+                                <div id="best-time" class="best-time"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 天気と潮汐のグリッド -->
+                    <div class="info-grid">
+                        <!-- 天気情報 -->
+                        <section class="weather-card glass-card">
+                            <h2 class="section-title">
+                                <span class="section-icon">☀️</span>
+                                天気予報
+                            </h2>
+                            <div class="weather-current">
+                                <div class="weather-main">
+                                    <span id="weather-icon" class="weather-icon">--</span>
+                                    <span id="weather-temp" class="weather-temp">--°C</span>
+                                </div>
+                                <div class="weather-details">
+                                    <div class="weather-detail">
+                                        <span class="detail-label">体感温度</span>
+                                        <span id="weather-feels" class="detail-value">--°C</span>
+                                    </div>
+                                    <div class="weather-detail">
+                                        <span class="detail-label">降水確率</span>
+                                        <span id="weather-precip" class="detail-value">--%</span>
+                                    </div>
+                                    <div class="weather-detail">
+                                        <span class="detail-label">湿度</span>
+                                        <span id="weather-humidity" class="detail-value">--%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="wind-info">
+                                <div class="wind-icon-wrapper">
+                                    <svg id="wind-direction" class="wind-arrow" xmlns="http://www.w3.org/2000/svg"
+                                        width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L4 20h16L12 2z" />
+                                    </svg>
+                                </div>
+                                <div class="wind-details">
+                                    <span id="wind-speed" class="wind-speed">-- m/s</span>
+                                    <span id="wind-dir-text" class="wind-dir">--</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 潮汐情報 -->
+                        <section class="tide-card glass-card">
+                            <h2 class="section-title">
+                                <span class="section-icon">🌊</span>
+                                潮汐情報
+                            </h2>
+                            <div id="tide-type" class="tide-type">--</div>
+                            <div class="tide-times">
+                                <div class="tide-time high">
+                                    <span class="tide-label">満潮</span>
+                                    <span id="high-tide-1" class="tide-value">--:--</span>
+                                    <span id="high-tide-2" class="tide-value">--:--</span>
+                                </div>
+                                <div class="tide-time low">
+                                    <span class="tide-label">干潮</span>
+                                    <span id="low-tide-1" class="tide-value">--:--</span>
+                                    <span id="low-tide-2" class="tide-value">--:--</span>
+                                </div>
+                            </div>
+                            <div class="tide-chart-container">
+                                <canvas id="tide-chart" width="400" height="150"></canvas>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- 海況情報 -->
+                    <section class="marine-card glass-card">
+                        <h2 class="section-title">
+                            <span class="section-icon">🌊</span>
+                            海況情報
+                        </h2>
+                        <div class="marine-grid">
+                            <div class="marine-item">
+                                <span class="marine-label">波高</span>
+                                <span id="wave-height" class="marine-value">-- m</span>
+                            </div>
+                            <div class="marine-item">
+                                <span class="marine-label">波周期</span>
+                                <span id="wave-period" class="marine-value">-- 秒</span>
+                            </div>
+                            <div class="marine-item">
+                                <span class="marine-label">海水温</span>
+                                <span id="sea-temp" class="marine-value">--°C</span>
+                            </div>
+                            <div class="marine-item">
+                                <span class="marine-label">うねり高</span>
+                                <span id="swell-height" class="marine-value">-- m</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 右カラム: 30日間予報（スクロール表示） -->
+                <div class="forecast-column">
+                    <!-- 30日間予報 -->
+                    <section class="forecast-card glass-card">
+                        <h2 class="section-title">
+                            <span class="section-icon">📅</span>
+                            30日間釣り予報
+                        </h2>
+                        <div id="weekly-forecast" class="weekly-forecast">
+                            <!-- JavaScriptで生成 -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 年間潮汐カレンダー（ページ下部） -->
+            <section class="yearly-calendar-section">
+                <h2 class="section-title">
+                    <span class="section-icon">🗓️</span>
+                    年間潮汐カレンダー
+                </h2>
+                <div id="yearly-calendar-container" class="yearly-calendar-container">
+                    <!-- JavaScriptで生成 -->
+                </div>
+            </section>
+        </main>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <p>データ提供: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+            <p class="disclaimer">※予報データは参考値です。実際の状況と異なる場合があります。</p>
+        </footer>
+    </div>
+
+    <!-- ローディングオーバーレイ -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>データを読み込み中...</p>
+    </div>
+
+    <!-- エラーメッセージ -->
+    <div id="error-toast" class="error-toast hidden">
+        <span id="error-message"></span>
+        <button id="error-close" class="error-close">×</button>
+    </div>
+
+    <script src="js/chart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
